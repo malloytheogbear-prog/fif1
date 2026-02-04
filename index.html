@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day for Fifi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Pacifico', cursive, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Pages */
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.hidden { display: none; }
+
+h1 {
+  font-size: 3.5rem;
+  color: #d81b60;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.btn {
+  padding: 15px 40px;
+  font-size: 1.8rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Pacifico', cursive;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.yes-btn {
+  background: linear-gradient(to right, #4CAF50, #8BC34A);
+  color: white;
+}
+
+.no-btn {
+  background: linear-gradient(to right, #f44336, #e91e63);
+  color: white;
+  position: relative;
+}
+
+.message {
+  font-size: 2.5rem;
+  color: #d81b60;
+  margin-bottom: 30px;
+  animation: pulse 2s infinite;
+}
+
+.emoji {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+/* Corner images */
+.corner-img {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Decorative hover effect for images */
+.corner-img:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 0 30px rgba(255,0,100,0.7);
+}
+
+/* Page 1 corners */
+.page1 .top-left { top: 20px; left: 20px; }
+.page1 .top-right { top: 20px; right: 20px; }
+.page1 .bottom-left { bottom: 20px; left: 20px; }
+.page1 .bottom-right { bottom: 20px; right: 20px; }
+
+/* Page 2 corners */
+.page2 .top-left { top: 10px; left: 10px; animation: floatSideways 6s ease-in-out infinite alternate; }
+.page2 .top-right { top: 10px; right: 10px; animation: floatSideways 5s ease-in-out infinite alternate-reverse; }
+.page2 .bottom-left { bottom: 10px; left: 10px; animation: floatSideways 7s ease-in-out infinite alternate; }
+.page2 .bottom-right { bottom: 10px; right: 10px; animation: floatSideways 6.5s ease-in-out infinite alternate-reverse; }
+.page2 .extra-center { top: 50%; left: 50%; transform: translate(-50%, -50%); animation: floatSideways 6s ease-in-out infinite alternate; }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  z-index: 1;
+  font-size: 2rem;
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* Floating corner animation */
+@keyframes floatSideways {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(15px, 10px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Love burst */
+.burst-heart {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: burst 1.2s ease-out forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@keyframes burst {
+  0% { transform: translate(0,0) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1.4); opacity: 0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page page1">
+<img src="images/fifi1.jpeg" class="corner-img top-left">
+<img src="images/fifi2.jpeg" class="corner-img top-right">
+<img src="images/fifi3.jpeg" class="corner-img bottom-left">
+<img src="images/fifi5.jpeg" class="corner-img bottom-right">
+
+  <h1>Will you be my Valentine, Fifi?</h1>
+
+  <div class="buttons">
+    <button class="btn yes-btn" onclick="showPage2()">Yes</button>
+    <button class="btn no-btn" id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page page2 hidden">
+  <div class="message">You said yes? shocker</div>
+  <div class="emoji">😏</div>
+  <div class="message">I love you forever Fisayomi, see you soon</div>
+
+  <!-- Corner images -->
+  <img src="images/fifi4.jpeg" class="corner-img top-left">
+  <img src="images/fifi6.jpeg" class="corner-img top-right">
+  <img src="images/fifi7.jpeg" class="corner-img bottom-left">
+  <img src="images/fifi8.jpeg" class="corner-img bottom-right">
+  <img src="images/fifi9.jpeg" class="corner-img top-center">
+</div>
+
+<script>
+// Floating hearts
+function createHearts() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 6 + Math.random() * 6 + 's';
+    heart.style.fontSize = 1 + Math.random() * 2 + 'rem';
+    document.body.appendChild(heart);
+  }
+}
+
+// No button dodge
+document.getElementById('noBtn').addEventListener('mouseover', function() {
+  this.style.position = 'absolute';
+  this.style.left = Math.random() * 80 + '%';
+  this.style.top = Math.random() * 80 + '%';
+});
+
+// Page switch
+function showPage2() {
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.remove('hidden');
+}
+
+// Exploding hearts on image click
+document.querySelectorAll('.corner-img').forEach(img => {
+  img.addEventListener('click', () => {
+    const rect = img.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = '❤️';
+      h.style.left = cx + 'px';
+      h.style.top = cy + 'px';
+
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 50 + Math.random() * 50;
+      h.style.setProperty('--x', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--y', Math.sin(angle) * dist + 'px');
+
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1200);
+    }
+  });
+});
+
+window.onload = createHearts;
+</script>
+
+</body>
+</html>
